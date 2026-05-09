@@ -1,0 +1,447 @@
+Create a premium futuristic landing page hero section for a company called “Inkaa”.
+
+Use:
+- React
+- Vite
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Lucide React icons
+
+━━━━━━━━━━━━━━━━━━
+GLOBAL STYLE
+━━━━━━━━━━━━━━━━━━
+
+Use:
+- Inter font from Google Fonts
+(weights: 400, 500, 600, 700)
+
+Apply globally:
+font-family: 'Inter', sans-serif;
+
+Background:
+- bg-[#FFF3F2]
+
+Container:
+- max-w-7xl
+- mx-auto
+
+Design Style:
+- Apple-inspired
+- futuristic
+- premium
+- AI-native
+- cinematic
+- emotionally immersive
+- minimal
+- elegant spacing
+- glassmorphism
+- soft coral gradients
+
+Avoid:
+- harsh dark colors
+- generic SaaS layouts
+- corporate startup feel
+
+━━━━━━━━━━━━━━━━━━
+BRAND COLORS
+━━━━━━━━━━━━━━━━━━
+
+Primary:
+#FF5A4F
+
+Gradient:
+#FF5A4F → #FF8A7A
+
+Background:
+#FFF3F2
+
+Text Primary:
+#111827
+
+Text Secondary:
+#6B7280
+
+━━━━━━━━━━━━━━━━━━
+CUSTOM CSS ANIMATIONS
+━━━━━━━━━━━━━━━━━━
+
+Create:
+
+@keyframes fadeInUp
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+
+.animate-fade-in-up {
+animation: fadeInUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeInOverlay
+from { opacity: 0; }
+to { opacity: 1; }
+
+.animate-fade-in-overlay {
+animation: fadeInOverlay 0.4s ease-out forwards;
+}
+
+@keyframes fadeInDialog
+from {
+opacity: 0;
+transform: translate(-50%, -40%);
+}
+to {
+opacity: 1;
+transform: translate(-50%, -50%);
+}
+
+.animate-slide-up-overlay {
+animation: fadeInDialog 0.5s ease-out forwards;
+}
+
+All sections:
+- start with opacity: 0
+- use staggered animationDelay
+- increment delays by 0.1s
+
+━━━━━━━━━━━━━━━━━━
+NAVIGATION
+━━━━━━━━━━━━━━━━━━
+
+Container:
+px-6 py-4 flex items-center justify-between max-w-7xl mx-auto
+
+LEFT:
+- Use custom Inkaa logo icon
+- Text:
+“Inkaa”
+- text-lg font-semibold text-[#111827]
+
+CENTER:
+hidden md:flex items-center gap-8
+
+Menu items:
+- Products (ChevronDown)
+- Studio
+- Solutions
+- Resources
+- About
+
+Text:
+- text-sm
+- text-gray-700
+- hover:text-black
+
+RIGHT:
+- Login link
+- CTA button:
+“Start Building”
+
+Button style:
+- bg-[#111827]
+- text-white
+- px-5 py-2.5
+- rounded-full
+- text-sm
+- hover:bg-black
+
+━━━━━━━━━━━━━━━━━━
+HERO SECTION
+━━━━━━━━━━━━━━━━━━
+
+Container:
+px-6 pt-24 pb-32 max-w-7xl mx-auto text-center
+
+━━━━━━━━━━━━━━━━━━
+TOP BADGE
+━━━━━━━━━━━━━━━━━━
+
+Inline-flex badge.
+
+Contains:
+- glowing coral dot
+- “AI-powered ecosystem for the future”
+
+Style:
+- rounded-full
+- bg-white
+- border border-[#FFE1DD]
+- px-4 py-2
+- shadow-sm
+
+Text:
+- text-sm
+- font-medium
+- text-[#111827]
+
+━━━━━━━━━━━━━━━━━━
+MAIN HEADING
+━━━━━━━━━━━━━━━━━━
+
+Huge cinematic heading.
+
+Line 1:
+“Designing Intelligent”
+
+Line 2:
+“Digital Experiences”
+
+Line 3:
+“For Modern Life.”
+
+Typography:
+- text-6xl md:text-7xl lg:text-[88px]
+- font-normal
+- leading-[1.05]
+- tracking-tight
+
+Use gradient text on:
+“Digital Experiences”
+
+Gradient:
+bg-gradient-to-r from-[#FF5A4F] via-[#FF8A7A] to-[#FFC3BA]
+
+Use:
+bg-clip-text text-transparent
+
+━━━━━━━━━━━━━━━━━━
+SUBHEADING
+━━━━━━━━━━━━━━━━━━
+
+Text:
+“Inkaa builds AI-native products, cinematic interfaces, and emotionally intelligent digital systems that help people work, create, think, and live better.”
+
+Style:
+- text-lg md:text-xl
+- text-[#6B7280]
+- mb-8
+- max-w-3xl
+- mx-auto
+- leading-relaxed
+
+━━━━━━━━━━━━━━━━━━
+CTA BUTTONS
+━━━━━━━━━━━━━━━━━━
+
+Primary:
+“Explore Ecosystem”
+
+Style:
+- coral gradient
+- text-white
+- rounded-full
+- px-8 py-3
+- font-medium
+- shadow-lg
+- hover scale
+
+Secondary:
+“Watch Demo”
+
+Style:
+- white glass button
+- border
+- subtle blur
+
+━━━━━━━━━━━━━━━━━━
+PRODUCT TAB BAR
+━━━━━━━━━━━━━━━━━━
+
+Centered floating tab system.
+
+Container:
+- bg-white/80
+- backdrop-blur
+- rounded-2xl
+- p-2
+- shadow-lg
+
+Tabs auto-cycle every 4 seconds using setInterval.
+
+Tabs:
+1. Inkaa Space
+2. Inkaa Core
+3. Inkaa Mind
+4. Inkaa Care
+
+Each tab:
+- icon
+- label
+- active glow state
+
+━━━━━━━━━━━━━━━━━━
+ACTIVE TAB OVERLAYS
+━━━━━━━━━━━━━━━━━━
+
+Each tab changes the floating overlay UI card on top of hero video.
+
+━━━━━━━━━━━━━━━━━━
+1. INKAA SPACE
+━━━━━━━━━━━━━━━━━━
+
+Overlay card:
+“AI Workspace Organization”
+
+Show:
+- upload animation
+- AI file organization
+- intelligent spaces
+- glowing productivity cards
+
+Progress:
+72%
+
+Style:
+- white glass card
+- coral glow
+- floating shadows
+
+━━━━━━━━━━━━━━━━━━
+2. INKAA CORE
+━━━━━━━━━━━━━━━━━━
+
+Overlay:
+“AI Intelligence Engine”
+
+Show:
+- neural network visuals
+- AI processing nodes
+- smart workflow system
+- automation pipelines
+
+Progress:
+89%
+
+Color accents:
+soft purple + coral
+
+━━━━━━━━━━━━━━━━━━
+3. INKAA MIND
+━━━━━━━━━━━━━━━━━━
+
+Overlay:
+“Mental Wellness Insights”
+
+Show:
+- mood tracking
+- breathing session
+- focus analytics
+- calm UI graphs
+
+Progress:
+64%
+
+Style:
+- warm gradients
+- soft emotional lighting
+
+━━━━━━━━━━━━━━━━━━
+4. INKAA CARE
+━━━━━━━━━━━━━━━━━━
+
+Overlay:
+“Health & Wellness System”
+
+Show:
+- health reminders
+- wellness tracking
+- AI care assistant
+- daily health cards
+
+Progress:
+81%
+
+Style:
+- soft medical futurism
+- premium wellness visuals
+
+━━━━━━━━━━━━━━━━━━
+VIDEO SECTION
+━━━━━━━━━━━━━━━━━━
+
+Container:
+- relative
+- rounded-[2rem]
+- overflow-hidden
+- h-[420px] md:h-[560px]
+
+Use:
+cinematic futuristic AI video.
+
+Overlay:
+- soft coral gradients
+- floating particles
+- cinematic blur
+- glassmorphism
+
+━━━━━━━━━━━━━━━━━━
+SCROLL STORYTELLING
+━━━━━━━━━━━━━━━━━━
+
+Add:
+- parallax movement
+- floating objects
+- cinematic transitions
+- sticky text reveals
+- layered motion
+
+━━━━━━━━━━━━━━━━━━
+AI VISUALS
+━━━━━━━━━━━━━━━━━━
+
+Add:
+- futuristic AI robot silhouette
+- holographic UI
+- glowing neural systems
+- floating particles
+- cinematic AI atmosphere
+
+Style:
+- premium sci-fi
+- Apple cinematic
+- elegant minimalism
+
+━━━━━━━━━━━━━━━━━━
+COMPANY LOGOS
+━━━━━━━━━━━━━━━━━━
+
+Bottom section:
+trusted by creators and startups.
+
+Use minimal monochrome logos:
+- NOVA
+- LUMEN
+- ETHOS
+- VERTEX
+- AURELIA
+- MONO
+
+Style:
+- subtle opacity
+- elegant spacing
+- grayscale
+
+━━━━━━━━━━━━━━━━━━
+FINAL EXPERIENCE
+━━━━━━━━━━━━━━━━━━
+
+The hero section should feel like:
+
+“A cinematic AI-native future operating system.”
+
+Not:
+- generic SaaS
+- startup template
+- basic productivity app
+
+But:
+- emotional
+- futuristic
+- immersive
+- premium
+- beautifully minimal

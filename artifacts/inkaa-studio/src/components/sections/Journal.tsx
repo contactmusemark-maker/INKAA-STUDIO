@@ -20,21 +20,21 @@ const posts = [
 
 export function Journal() {
   return (
-    <section className="py-32 px-4 w-full bg-[#050505] border-t border-white/5 relative">
+    <section className="py-32 px-4 w-full bg-white border-t border-gray-100 relative">
       <div className="max-w-4xl mx-auto">
         <FadeUp className="mb-16">
-          <h2 className="text-4xl font-bold text-white mb-4">Journal</h2>
-          <p className="text-foreground/60">Thoughts on AI, design, and digital culture.</p>
+          <h2 className="text-4xl font-bold text-[#111827] mb-4">Journal</h2>
+          <p className="text-[#6B7280]">Thoughts on AI, design, and digital culture.</p>
         </FadeUp>
         
         <div className="flex flex-col">
           {posts.map((post, i) => (
-            <FadeUp key={i} delay={i * 0.1} className="group border-b border-white/10 py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:border-primary/50 transition-colors">
+            <FadeUp key={i} delay={i * 0.1} className="group border-b border-gray-100 py-8 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer hover:border-[#FF5A4F]/30 transition-colors">
               <div className="flex flex-col gap-2">
-                <span className="text-primary text-sm font-bold tracking-wider uppercase">{post.category}</span>
-                <h3 className="text-2xl md:text-3xl font-bold text-white/90 group-hover:text-white transition-colors">{post.title}</h3>
+                <span className="text-[#FF5A4F] text-sm font-bold tracking-wider uppercase">{post.category}</span>
+                <h3 className="text-2xl md:text-3xl font-bold text-[#111827]/80 group-hover:text-[#111827] transition-colors">{post.title}</h3>
               </div>
-              <div className="text-foreground/40 font-mono text-sm">
+              <div className="text-gray-400 font-mono text-sm">
                 {post.date}
               </div>
             </FadeUp>
