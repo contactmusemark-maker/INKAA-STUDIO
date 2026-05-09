@@ -31,3 +31,19 @@ export const WordsPullUp = ({ text, className = "" }: { text: string, className?
     </motion.div>
   );
 };
+
+export const Marquee = ({ children, reverse = false, speed = 25 }: { children: React.ReactNode, reverse?: boolean, speed?: number }) => {
+  return (
+    <div className="overflow-hidden whitespace-nowrap flex w-full">
+      <div 
+        className={`inline-flex items-center ${reverse ? 'animate-marquee-reverse' : 'animate-marquee'}`}
+        style={{ animationDuration: `${speed}s` }}
+        onMouseEnter={(e) => (e.currentTarget.style.animationPlayState = 'paused')}
+        onMouseLeave={(e) => (e.currentTarget.style.animationPlayState = 'running')}
+      >
+        {children}
+        {children}
+      </div>
+    </div>
+  );
+};

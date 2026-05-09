@@ -1,25 +1,51 @@
-import { FadeUp } from '@/components/animations';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 
 export function About() {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 0.9", "end 0.1"]
+  });
+
+  const statement = "We build emotionally intelligent digital experiences for the next generation of visionaries.";
+  const words = statement.split(" ");
+
   return (
-    <section className="py-32 px-4 w-full flex justify-center bg-white relative">
-      <FadeUp className="bg-[#FFF3F2] border border-[#FFE1DD] rounded-[2rem] max-w-6xl w-full p-12 md:p-24 relative z-10 overflow-hidden shadow-sm">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+    <section ref={sectionRef} className="bg-white py-48 px-6 min-h-[180vh] flex flex-col justify-center relative">
+      <div className="max-w-5xl mx-auto w-full sticky top-1/2 -translate-y-1/2">
+        <span className="text-[#FF5A4F] text-sm font-semibold tracking-widest uppercase block mb-12 text-center">About</span>
         
-        <div className="flex flex-col gap-12 items-center text-center">
-          <span className="text-primary text-sm font-bold tracking-widest uppercase rounded-full border border-primary/20 px-4 py-1.5 bg-white">
-            Creative Intelligence
-          </span>
-          
-          <h2 className="text-4xl md:text-6xl lg:text-7xl font-bold leading-tight max-w-4xl text-[#111827]">
-            We build <span className="font-serif italic text-[#FF5A4F] font-normal">emotionally intelligent</span> digital experiences.
-          </h2>
-          
-          <p className="text-xl md:text-2xl text-[#6B7280] max-w-3xl leading-relaxed">
-            Inkaa Studio exists at the intersection of cinematic art and artificial intelligence. We design visual systems and interactive worlds that leave a lasting emotional imprint, transforming how visionaries tell their stories to the world.
-          </p>
+        <h2 className="text-5xl md:text-7xl font-bold leading-tight text-center max-w-4xl mx-auto flex flex-wrap justify-center gap-x-4 gap-y-2">
+          {words.map((word, i) => {
+            const start = i * 0.04;
+            const end = start + 0.06;
+            const fadeOut = start + 0.12;
+            
+            const opacity = useTransform(scrollYProgress, [start, end, fadeOut], [0.15, 1, 0.3]);
+            
+            const isHighlight = ["emotionally", "intelligent", "visionaries."].includes(word.toLowerCase().replace(/[^a-z]/g, ''));
+            const color = useTransform(scrollYProgress, [start, end], ["#111827", isHighlight ? "#FF5A4F" : "#111827"]);
+
+            return (
+              <motion.span key={i} style={{ opacity, color }}>
+                {word}
+              </motion.span>
+            );
+          })}
+        </h2>
+
+        <div className="mt-32 grid grid-cols-1 md:grid-cols-2 gap-16 text-center max-w-2xl mx-auto">
+          <div>
+            <div className="text-7xl font-bold text-[#111827] mb-2">50+</div>
+            <div className="text-[#6B7280] font-medium">Projects</div>
+          </div>
+          <div>
+            <div className="text-7xl font-bold text-[#111827] mb-2">20+</div>
+            <div className="text-[#6B7280] font-medium">Clients</div>
+          </div>
         </div>
-      </FadeUp>
+      </div>
     </section>
   );
 }

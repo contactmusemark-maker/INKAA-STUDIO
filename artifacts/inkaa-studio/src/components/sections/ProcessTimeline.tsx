@@ -1,39 +1,70 @@
 import { FadeUp } from '@/components/animations';
 
 const steps = [
-  { num: "01", title: "Discover", desc: "Understanding the brand's core essence." },
-  { num: "02", title: "Strategy", desc: "Defining the cinematic vision." },
-  { num: "03", title: "Visual Systems", desc: "Crafting the aesthetic language." },
-  { num: "04", title: "AI Integration", desc: "Implementing intelligent systems." }
+  { 
+    num: "01", 
+    title: "Discover", 
+    desc: "Deep dive into your world, audience, and ambition." 
+  },
+  { 
+    num: "02", 
+    title: "Strategy", 
+    desc: "Define the vision, the emotional goal, and the creative direction." 
+  },
+  { 
+    num: "03", 
+    title: "Visual Systems", 
+    desc: "Craft the aesthetic language: color, type, motion, and form." 
+  },
+  { 
+    num: "04", 
+    title: "Motion Design", 
+    desc: "Bring the system to life with purposeful cinematic animation." 
+  },
+  { 
+    num: "05", 
+    title: "AI Integration", 
+    desc: "Layer in intelligence: generative visuals, smart workflows, AI systems." 
+  },
+  { 
+    num: "06", 
+    title: "Launch", 
+    desc: "Ship with precision. Iterate with data. Evolve the story." 
+  }
 ];
 
 export function ProcessTimeline() {
   return (
-    <section className="py-32 px-4 w-full bg-[#FFF3F2] relative border-t border-[#FFE1DD]">
-      <div className="max-w-7xl mx-auto">
+    <section className="bg-white py-40 px-6">
+      <div className="max-w-3xl mx-auto">
+        
         <FadeUp className="mb-20">
-          <h2 className="text-5xl font-bold text-[#111827] text-center">The Process</h2>
+          <h2 className="text-5xl font-semibold text-[#111827] mb-4 tracking-tight">The Process</h2>
+          <p className="text-xl text-[#6B7280]">How we turn vision into cinematic reality.</p>
         </FadeUp>
         
-        <div className="relative">
-          {/* Timeline Line */}
-          <div className="hidden md:block absolute top-1/2 left-0 w-full h-px bg-gray-200 -translate-y-1/2"></div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 relative z-10">
-            {steps.map((step, i) => (
-              <FadeUp key={i} delay={i * 0.1} className="flex flex-col items-center text-center gap-6">
-                <div className="w-16 h-16 rounded-full bg-white border-2 border-[#FFE1DD] flex items-center justify-center text-[#FF5A4F] font-bold text-xl relative group shadow-sm">
-                  <div className="absolute inset-0 rounded-full bg-[#FF5A4F]/10 blur-md opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                  {step.num}
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-[#111827] mb-2">{step.title}</h3>
-                  <p className="text-[#6B7280]">{step.desc}</p>
-                </div>
-              </FadeUp>
-            ))}
-          </div>
+        <div className="flex flex-col">
+          {steps.map((step, i) => (
+            <FadeUp 
+              key={i} 
+              delay={i * 0.1} 
+              className="border-t border-gray-100 py-10 flex gap-8 items-start group"
+            >
+              <div className="text-sm font-mono text-[#FF5A4F] w-8 flex-shrink-0 pt-1 group-hover:opacity-70 transition-opacity">
+                {step.num}
+              </div>
+              <div>
+                <h3 className="text-2xl font-semibold text-[#111827] mb-2 tracking-tight group-hover:text-[#FF5A4F] transition-colors">
+                  {step.title}
+                </h3>
+                <p className="text-[#6B7280] leading-relaxed">
+                  {step.desc}
+                </p>
+              </div>
+            </FadeUp>
+          ))}
         </div>
+
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { Layers, Cpu, Brain, Heart, ArrowRight, UploadCloud, CheckCircle2, Activity, Moon, Footprints, Flame } from 'lucide-react';
+import { Layers, Cpu, Brain, Heart, UploadCloud, CheckCircle2, Activity, Moon, Footprints } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { Marquee } from '@/components/animations';
 
 export function Hero() {
   const [activeTab, setActiveTab] = useState('space');
@@ -166,9 +167,13 @@ export function Hero() {
     }
   };
 
+  const brands = ["NOVA", "LUMEN", "ETHOS", "VERTEX", "AURELIA", "MONO"];
+
   return (
-    <section className="px-6 pt-32 pb-16 max-w-7xl mx-auto text-center min-h-screen flex flex-col justify-center relative">
+    <section className="px-6 pt-36 pb-16 max-w-7xl mx-auto text-center min-h-screen flex flex-col justify-center relative">
       
+      <div className="absolute top-48 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#FF5A4F]/10 blur-[120px] rounded-full pointer-events-none z-0" />
+
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -241,7 +246,7 @@ export function Hero() {
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1, delay: 0.5 }}
-        className="relative rounded-[2rem] overflow-hidden h-[420px] md:h-[560px] w-full bg-gradient-to-br from-[#1a0a08] via-[#2d1410] to-[#050505] shadow-2xl border border-[#FFE1DD]/20"
+        className="relative rounded-[2rem] overflow-hidden h-[500px] md:h-[640px] w-full bg-gradient-to-br from-[#1a0a08] via-[#2d1410] to-[#050505] shadow-2xl border border-[#FFE1DD]/20"
       >
         {/* Abstract animated particles background */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -285,24 +290,18 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 0.8 }}
-        className="mt-20 flex flex-col items-center gap-8"
+        className="mt-20 flex flex-col items-center gap-8 overflow-hidden w-full"
       >
         <p className="text-sm font-semibold text-gray-400 tracking-widest uppercase">
           Trusted by creators and visionary startups worldwide
         </p>
-        <div className="flex flex-wrap gap-8 md:gap-16 justify-center items-center text-gray-400/60 font-semibold text-lg tracking-widest uppercase">
-          <span>NOVA</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-gray-200" />
-          <span>LUMEN</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-gray-200" />
-          <span>ETHOS</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-gray-200" />
-          <span>VERTEX</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-gray-200" />
-          <span>AURELIA</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-gray-200" />
-          <span>MONO</span>
-        </div>
+        <Marquee speed={30}>
+          <div className="flex gap-16 items-center text-gray-400/60 font-semibold text-lg tracking-widest uppercase pr-16">
+            {brands.map((brand, i) => (
+              <span key={i}>{brand}</span>
+            ))}
+          </div>
+        </Marquee>
       </motion.div>
       
     </section>

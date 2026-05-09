@@ -1,46 +1,109 @@
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { FadeUp } from '@/components/animations';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const testimonials = [
   {
-    quote: "Inkaa Studio transformed our vision into a cinematic reality. Their approach to AI integration is unmatched.",
+    quote: "Inkaa Studio transformed our vision into a cinematic reality. Their approach to AI integration is unlike anything I have seen.",
     author: "Elena R.",
-    role: "Creative Director"
+    role: "Creative Director, Aurora"
   },
   {
-    quote: "Working with them feels like stepping into the future. Every interaction is intentional and deeply emotional.",
+    quote: "Working with Inkaa feels like stepping into the future. Every interaction is intentional, emotional, and deeply considered.",
     author: "Marcus T.",
-    role: "Founder, Tech Startup"
+    role: "Founder, Vertex Labs"
+  },
+  {
+    quote: "They don't just make beautiful things. They make things that feel inevitable — like they couldn't have been any other way.",
+    author: "Priya K.",
+    role: "Head of Design, NOVA"
   }
 ];
 
 export function Testimonials() {
+  const [index, setIndex] = useState(0);
+
+  const next = () => setIndex((i) => Math.min(i + 1, testimonials.length - 1));
+  const prev = () => setIndex((i) => Math.max(i - 1, 0));
+
   return (
-    <section className="py-32 px-4 w-full bg-[#FFF3F2] relative border-t border-[#FFE1DD]">
-      <div className="max-w-6xl mx-auto relative z-10">
-        <FadeUp className="mb-20 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-[#111827]">Words from Visionaries</h2>
-        </FadeUp>
+    <section className="bg-white py-40 px-6">
+      <div className="max-w-4xl mx-auto text-center">
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {testimonials.map((test, i) => (
-            <FadeUp key={i} delay={i * 0.1} className="bg-white p-10 rounded-[2rem] border border-gray-100 shadow-sm relative group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF5A4F]/5 rounded-full blur-[50px] group-hover:bg-[#FF5A4F]/10 transition-colors"></div>
-              
-              <div className="text-[#FF5A4F] mb-6 text-4xl font-serif">"</div>
-              <p className="text-xl md:text-2xl text-[#111827] leading-relaxed mb-8 italic font-serif">
-                {test.quote}
-              </p>
-              
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-gray-100 border border-gray-200"></div>
-                <div>
-                  <h4 className="font-bold text-[#111827]">{test.author}</h4>
-                  <p className="text-sm text-[#6B7280]">{test.role}</p>
-                </div>
+        <FadeUp>
+          <span className="text-[#FF5A4F] text-[100px] font-serif leading-none -mb-4 block">"</span>
+          
+          <div className="min-h-[200px] flex flex-col justify-center">
+            <AnimatePresence mode="wait">
+              <motion.blockquote
+                key={index}
+                initial={{ opacity: 0, x: 40 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -40 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                className="text-3xl md:text-4xl font-normal text-[#111827] italic leading-relaxed font-serif mb-12"
+              >
+                {testimonials[index].quote}
+              </motion.blockquote>
+            </AnimatePresence>
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div 
+              key={`author-${index}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="flex items-center justify-center gap-4"
+            >
+              <div className="w-12 h-12 rounded-full bg-gray-100 overflow-hidden">
+                <img 
+                  src={`https://api.dicebear.com/7.x/notionists/svg?seed=${testimonials[index].author}&backgroundColor=f3f4f6`} 
+                  alt={testimonials[index].author}
+                  className="w-full h-full object-cover"
+                />
               </div>
-            </FadeUp>
-          ))}
-        </div>
+              <div className="text-left">
+                <div className="font-semibold text-[#111827]">{testimonials[index].author}</div>
+                <div className="text-sm text-[#6B7280]">{testimonials[index].role}</div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+
+          <div className="mt-16 flex items-center justify-center gap-6">
+            <button 
+              onClick={prev} 
+              disabled={index === 0}
+              className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:text-black hover:border-gray-400 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+            >
+              <ChevronLeft size={20} />
+            </button>
+            
+            <div className="flex items-center gap-2">
+              {testimonials.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setIndex(i)}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    i === index ? 'w-6 bg-[#FF5A4F]' : 'w-2 bg-gray-200 hover:bg-gray-300'
+                  }`}
+                  aria-label={`Go to slide ${i + 1}`}
+                />
+              ))}
+            </div>
+
+            <button 
+              onClick={next}
+              disabled={index === testimonials.length - 1}
+              className="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:text-black hover:border-gray-400 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+        </FadeUp>
+
       </div>
     </section>
   );

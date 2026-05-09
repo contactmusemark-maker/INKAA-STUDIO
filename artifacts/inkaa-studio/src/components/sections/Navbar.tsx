@@ -1,21 +1,29 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export function Navbar() {
   const [isProductsHovered, setIsProductsHovered] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <motion.nav 
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur border-b border-gray-100"
+    <nav 
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? "bg-white/80 backdrop-blur-xl border-b border-gray-100" : "bg-transparent"
+      }`}
     >
-      <div className="px-6 py-4 flex items-center justify-between max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <img src="/inkaa-logo.png" alt="Inkaa Studio" className="h-6" />
-          <span className="text-[#111827] font-semibold text-lg tracking-tight">Inkaa</span>
+          <img src="/inkaa-logo.png" alt="Inkaa Studio" className="h-5" />
+          <span className="text-[#111827] font-semibold text-sm tracking-tight">Inkaa</span>
         </div>
         
         <div className="hidden md:flex items-center gap-8 text-sm text-gray-600">
@@ -35,24 +43,24 @@ export function Navbar() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.95 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-64 bg-white/95 backdrop-blur-xl border border-gray-100 rounded-2xl shadow-xl p-2 z-50"
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[400px] bg-white rounded-2xl shadow-xl border border-gray-100 p-6 z-50"
                 >
-                  <div className="flex flex-col gap-1">
-                    <a href="#" className="p-3 hover:bg-gray-50 rounded-xl transition-colors">
+                  <div className="grid grid-cols-2 gap-4">
+                    <a href="#" className="hover:bg-gray-50 p-2 rounded-xl transition-colors">
                       <span className="block text-sm font-semibold text-[#111827]">Inkaa Space</span>
-                      <span className="block text-xs text-gray-500 mt-0.5">AI Workspace Organization</span>
+                      <span className="block text-xs text-gray-500 mt-0.5">An intelligent digital environment.</span>
                     </a>
-                    <a href="#" className="p-3 hover:bg-gray-50 rounded-xl transition-colors">
+                    <a href="#" className="hover:bg-gray-50 p-2 rounded-xl transition-colors">
                       <span className="block text-sm font-semibold text-[#111827]">Inkaa Core</span>
-                      <span className="block text-xs text-gray-500 mt-0.5">AI Intelligence Engine</span>
+                      <span className="block text-xs text-gray-500 mt-0.5">The intelligence layer.</span>
                     </a>
-                    <a href="#" className="p-3 hover:bg-gray-50 rounded-xl transition-colors">
+                    <a href="#" className="hover:bg-gray-50 p-2 rounded-xl transition-colors">
                       <span className="block text-sm font-semibold text-[#111827]">Inkaa Mind</span>
-                      <span className="block text-xs text-gray-500 mt-0.5">Mental Wellness Insights</span>
+                      <span className="block text-xs text-gray-500 mt-0.5">Calm clarity for your mental world.</span>
                     </a>
-                    <a href="#" className="p-3 hover:bg-gray-50 rounded-xl transition-colors">
+                    <a href="#" className="hover:bg-gray-50 p-2 rounded-xl transition-colors">
                       <span className="block text-sm font-semibold text-[#111827]">Inkaa Care</span>
-                      <span className="block text-xs text-gray-500 mt-0.5">Health & Wellness System</span>
+                      <span className="block text-xs text-gray-500 mt-0.5">Your health, beautifully managed.</span>
                     </a>
                   </div>
                 </motion.div>
@@ -73,6 +81,6 @@ export function Navbar() {
           </button>
         </div>
       </div>
-    </motion.nav>
+    </nav>
   );
 }
