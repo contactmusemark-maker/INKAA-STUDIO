@@ -13,7 +13,7 @@ import { Footer } from '@/components/sections/Footer';
 
 export function Home() {
   return (
-    <main className="w-full overflow-hidden bg-[#FFF3F2]">
+    <main className="w-full bg-[#FFF3F2]" style={{ position: 'relative' }}>
       <Navbar />
       <Hero />
       <About />
