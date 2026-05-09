@@ -1,0 +1,811 @@
+# Inkaa Studio — Cinematic Creative Studio Website Prompt
+
+Create a React + Vite + TypeScript + Tailwind CSS landing page for a premium AI-powered creative studio called “Inkaa Studio”. The website should feel cinematic, futuristic, artistic, emotionally immersive, and Apple-level premium.
+
+The experience should combine:
+
+* Apple cinematic minimalism
+* A24 visual storytelling
+* Arc Browser aesthetics
+* modern AI-native creativity
+* luxury creative direction
+* futuristic motion design
+
+The website is for a global creative collective and digital studio focused on:
+
+* AI visuals
+* filmmaking
+* design systems
+* branding
+* immersive storytelling
+* digital experiences
+* futuristic products
+* creative technology
+
+━━━━━━━━━━━━━━━━━━
+TECH STACK
+━━━━━━━━━━━━━━━━━━
+
+Use:
+
+* React 18
+* Vite
+* TypeScript
+* Tailwind CSS 3
+* framer-motion
+* lucide-react
+
+━━━━━━━━━━━━━━━━━━
+FONTS
+━━━━━━━━━━━━━━━━━━
+
+Load Google Fonts:
+
+1. Almarai
+   Weights:
+
+* 300
+* 400
+* 700
+* 800
+
+2. Instrument Serif (italic only)
+
+Global font:
+
+```css
+* {
+  font-family: 'Almarai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+```
+
+Tailwind config:
+
+```js
+fontFamily: {
+  serif: ['"Instrument Serif"', 'serif']
+}
+```
+
+━━━━━━━━━━━━━━━━━━
+BRAND COLORS
+━━━━━━━━━━━━━━━━━━
+
+Primary:
+#FF5A4F
+
+Gradient:
+#FF5A4F → #FF8A7A
+
+Background:
+#050505
+
+Card Background:
+#111111
+
+Secondary Card:
+#1A1A1A
+
+Text Primary:
+#FFF3F2
+
+Text Secondary:
+rgba(255,243,242,0.72)
+
+━━━━━━━━━━━━━━━━━━
+GLOBAL VISUAL STYLE
+━━━━━━━━━━━━━━━━━━
+
+Use:
+
+* cinematic dark UI
+* warm coral lighting
+* soft gradients
+* elegant shadows
+* premium typography
+* glassmorphism
+* subtle noise textures
+* floating particles
+* blurred overlays
+* cinematic motion
+* immersive layouts
+
+Avoid:
+
+* generic SaaS dashboards
+* corporate startup feel
+* colorful random gradients
+* cartoon illustrations
+
+━━━━━━━━━━━━━━━━━━
+CUSTOM CSS UTILITIES
+━━━━━━━━━━━━━━━━━━
+
+Create:
+
+1. .noise-overlay
+   Fractal noise SVG overlay.
+   Used on hero videos.
+   Blend mode: overlay.
+   Opacity: 0.6–0.8
+
+2. .bg-noise
+   Subtle noise texture for sections.
+   Opacity: 0.12–0.18
+
+━━━━━━━━━━━━━━━━━━
+SECTION 1 — HERO
+━━━━━━━━━━━━━━━━━━
+
+Full viewport height.
+Padding:
+
+* p-4 md:p-6
+
+Inner container:
+
+* rounded-2xl md:rounded-[2rem]
+* overflow-hidden
+* relative
+
+━━━━━━━━━━━━━━━━━━
+HERO BACKGROUND VIDEO
+━━━━━━━━━━━━━━━━━━
+
+Use cinematic futuristic creative footage.
+
+Requirements:
+
+* autoPlay
+* loop
+* muted
+* playsInline
+* object-cover
+* fills container
+
+Add:
+
+* noise overlay
+* soft coral gradient overlay
+* cinematic blur
+
+━━━━━━━━━━━━━━━━━━
+NAVBAR
+━━━━━━━━━━━━━━━━━━
+
+Floating pill navigation.
+Centered at top.
+
+Background:
+
+* black
+* blur
+* rounded-b-3xl
+
+Nav items:
+
+* Studio
+* Collective
+* Work
+* Systems
+* Journal
+* Contact
+
+Typography:
+
+* small elegant text
+* spacing responsive
+* hover glow coral
+
+━━━━━━━━━━━━━━━━━━
+HERO CONTENT
+━━━━━━━━━━━━━━━━━━
+
+Bottom aligned.
+12-column layout.
+
+LEFT SIDE:
+Huge heading:
+“Inkaa”
+
+Responsive size:
+
+* text-[24vw] → text-[18vw]
+
+Typography:
+
+* font-medium
+* tracking-[-0.08em]
+* leading-[0.82]
+
+Color:
+#FFF3F2
+
+Use WordsPullUp animation.
+
+Add floating superscript symbol on final letter.
+
+RIGHT SIDE:
+Description:
+
+“Inkaa Studio is a futuristic creative collective building cinematic digital experiences, intelligent visuals, AI-native products, and emotionally immersive storytelling systems for the next generation of creators.”
+
+Text style:
+
+* text-primary/70
+* elegant spacing
+* cinematic motion fade-up
+
+CTA BUTTON:
+“Enter Studio”
+
+Button:
+
+* coral gradient
+* rounded-full
+* black inner icon circle
+* ArrowRight icon
+* hover motion
+* glow
+
+━━━━━━━━━━━━━━━━━━
+SECTION 2 — ABOUT
+━━━━━━━━━━━━━━━━━━
+
+Background:
+black.
+
+Centered cinematic card.
+
+Card:
+
+* bg-[#101010]
+* rounded-[2rem]
+* max-w-6xl
+* glassmorphism
+* subtle borders
+
+TOP LABEL:
+“Creative intelligence”
+
+Main heading using multi-style animated typography:
+
+“We build”
+normal style.
+
+“emotionally intelligent”
+Instrument Serif italic.
+
+“digital experiences.”
+normal style.
+
+Responsive:
+
+* text-3xl → text-7xl
+
+Body paragraph:
+
+“Inkaa Studio merges cinematic storytelling, AI systems, modern design, and immersive interaction to create premium digital experiences that feel deeply human and visually unforgettable.”
+
+Use scroll-linked character opacity animation.
+
+━━━━━━━━━━━━━━━━━━
+SECTION 3 — FEATURES
+━━━━━━━━━━━━━━━━━━
+
+min-h-screen.
+Background:
+black + subtle noise.
+
+Header:
+
+“Creative systems for visionary brands.”
+
+Subheading:
+“Built with emotion, powered by intelligence.”
+
+Use pull-up animations.
+
+━━━━━━━━━━━━━━━━━━
+FEATURE GRID
+━━━━━━━━━━━━━━━━━━
+
+Responsive:
+
+* 1 column mobile
+* 2 columns tablet
+* 4 columns desktop
+
+Cards:
+
+* bg-[#1A1A1A]
+* rounded-[2rem]
+* glass effect
+* hover lift
+* cinematic shadows
+
+━━━━━━━━━━━━━━━━━━
+CARD 1 — VISUAL SYSTEMS
+━━━━━━━━━━━━━━━━━━
+
+Background video card.
+
+Bottom text:
+“Visual worlds designed for emotional impact.”
+
+━━━━━━━━━━━━━━━━━━
+CARD 2 — AI CREATIVE ENGINE
+━━━━━━━━━━━━━━━━━━
+
+Title:
+“AI Creative Engine.”
+
+Checklist:
+
+* intelligent visual generation
+* cinematic prompt systems
+* AI-assisted workflows
+* brand storytelling systems
+
+Learn more arrow.
+
+━━━━━━━━━━━━━━━━━━
+CARD 3 — IMMERSIVE MOTION
+━━━━━━━━━━━━━━━━━━
+
+Checklist:
+
+* cinematic animations
+* fluid interactions
+* motion storytelling
+* immersive transitions
+
+━━━━━━━━━━━━━━━━━━
+CARD 4 — FUTURE BRANDING
+━━━━━━━━━━━━━━━━━━
+
+Checklist:
+
+* AI-native branding
+* visual ecosystems
+* premium digital identity
+* scalable design systems
+
+━━━━━━━━━━━━━━━━━━
+SECTION 4 — WORK SHOWCASE
+━━━━━━━━━━━━━━━━━━
+
+Create a premium portfolio showcase.
+
+Layout:
+
+* horizontal cinematic cards
+* large visuals
+* hover interactions
+* project categories
+
+Project types:
+
+* AI films
+* futuristic apps
+* immersive interfaces
+* cinematic branding
+* digital products
+
+━━━━━━━━━━━━━━━━━━
+SECTION 5 — PROCESS
+━━━━━━━━━━━━━━━━━━
+
+Create a visual process timeline.
+
+Steps:
+
+1. Discover
+2. Strategy
+3. Visual Systems
+4. Motion Design
+5. AI Integration
+6. Launch
+
+Use:
+
+* floating line connections
+* glowing nodes
+* cinematic scroll motion
+
+━━━━━━━━━━━━━━━━━━
+SECTION 6 — JOURNAL
+━━━━━━━━━━━━━━━━━━
+
+Minimal editorial layout.
+
+Topics:
+
+* AI creativity
+* future design
+* visual storytelling
+* creative systems
+* digital culture
+
+Style:
+
+* magazine inspired
+* premium typography
+* monochrome + coral accents
+
+━━━━━━━━━━━━━━━━━━
+SECTION 7 — CTA
+━━━━━━━━━━━━━━━━━━
+
+Large cinematic CTA section.
+
+Text:
+“Let’s build the future of digital storytelling.”
+
+Button:
+“Start a Project”
+
+Background:
+
+* glowing gradients
+* floating particles
+* cinematic atmosphere
+
+━━━━━━━━━━━━━━━━━━
+SECTION 8 — FOOTER
+━━━━━━━━━━━━━━━━━━
+
+Minimal premium footer.
+
+Include:
+
+* logo
+* navigation
+* socials
+* copyright
+* newsletter signup
+
+━━━━━━━━━━━━━━━━━━
+ANIMATION SYSTEM
+━━━━━━━━━━━━━━━━━━
+
+Use framer-motion everywhere.
+
+Create:
+
+* WordsPullUp animations
+* fade-up transitions
+* staggered entrances
+* hover lift cards
+* cinematic scaling
+* smooth scroll reveals
+* floating particles
+* glow pulse effects
+
+Motion should feel:
+
+* elegant
+* cinematic
+* emotional
+* futuristic
+
+━━━━━━━━━━━━━━━━━━
+SHARED COMPONENTS
+━━━━━━━━━━━━━━━━━━
+
+Create reusable:
+
+* WordsPullUp
+* WordsPullUpMultiStyle
+* AnimatedLetter
+* CinematicCard
+* FloatingGradientOrb
+* NoiseOverlay
+* GlowButton
+* MotionGrid
+
+━━━━━━━━━━━━━━━━━━
+RESPONSIVE DESIGN
+━━━━━━━━━━━━━━━━━━
+
+The website must feel perfect across:
+
+* mobile
+* tablet
+* desktop
+* ultrawide
+
+Maintain:
+
+* cinematic scale
+* typography hierarchy
+* immersive spacing
+* motion quality
+
+━━━━━━━━━━━━━━━━━━
+SECTION — PRODUCTS ECOSYSTEM
+━━━━━━━━━━━━━━━━━━
+
+Add a premium Products navigation tab in the navbar.
+
+Dropdown Products:
+
+* Inkaa Space
+* Inkaa Core
+* Inkaa Mind
+* Inkaa Care
+
+Each product should have its own cinematic section and dedicated product screen preview.
+
+━━━━━━━━━━━━━━━━━━
+INKAA SPACE SECTION
+━━━━━━━━━━━━━━━━━━
+
+Positioning:
+“An intelligent digital environment.”
+
+Features:
+
+* AI organization
+* Smart spaces
+* Intelligent search
+* Workflow automation
+* Productivity dashboard
+
+Visuals:
+
+* floating workspace UI
+* AI organization animation
+* futuristic file systems
+* glowing productivity cards
+
+━━━━━━━━━━━━━━━━━━
+INKAA CORE SECTION
+━━━━━━━━━━━━━━━━━━
+
+Positioning:
+“The intelligence layer behind the ecosystem.”
+
+Features:
+
+* AI infrastructure
+* automation systems
+* smart workflows
+* connected ecosystem engine
+* AI memory system
+
+Visuals:
+
+* neural networks
+* futuristic AI systems
+* glowing core engine
+* digital intelligence graphics
+
+━━━━━━━━━━━━━━━━━━
+INKAA MIND SECTION
+━━━━━━━━━━━━━━━━━━
+
+Positioning:
+“A calm intelligent space for mental clarity.”
+
+Features:
+
+* mood tracking
+* focus sessions
+* journaling
+* emotional wellness
+* calm routines
+
+Visuals:
+
+* soft gradients
+* calm floating shapes
+* wellness dashboard
+* breathing animations
+
+━━━━━━━━━━━━━━━━━━
+INKAA CARE SECTION
+━━━━━━━━━━━━━━━━━━
+
+Positioning:
+“Modern digital wellness and care systems.”
+
+Features:
+
+* health insights
+* reminders
+* wellness tracking
+* habit systems
+* AI health companion
+
+Visuals:
+
+* soft medical futurism
+* premium wellness UI
+* glowing health dashboards
+* human-centered design
+
+━━━━━━━━━━━━━━━━━━
+SERVICES SECTION
+━━━━━━━━━━━━━━━━━━
+
+Create a premium cinematic services section.
+
+Services:
+
+* Branding Design
+* Logo Design
+* Business Cards
+* Pamphlets
+* Product UI/UX
+* Motion Design
+* AI Branding Systems
+* Creative Direction
+* Web Design
+* Social Media Kits
+* Packaging Design
+* Presentation Design
+
+Layout:
+
+* large cinematic service cards
+* hover motion
+* immersive gradients
+* animated service reveals
+
+Use:
+
+* premium typography
+* elegant spacing
+* glowing hover interactions
+* Apple-inspired layouts
+
+━━━━━━━━━━━━━━━━━━
+UNSPLASH IMAGE SYSTEM
+━━━━━━━━━━━━━━━━━━
+
+Use premium cinematic images from Unsplash throughout the website.
+
+Image categories:
+
+* futuristic technology
+* AI robots
+* cinematic portraits
+* creative workspaces
+* design studios
+* emotional storytelling
+* premium lifestyle
+* futuristic architecture
+* digital art
+* motion graphics
+
+Use:
+
+* large immersive imagery
+* scroll parallax
+* cinematic cropping
+* layered overlays
+* gradient blending
+
+━━━━━━━━━━━━━━━━━━
+SCROLL STORYTELLING EXPERIENCE
+━━━━━━━━━━━━━━━━━━
+
+Create immersive storytelling sections using scroll-based animation.
+
+Effects:
+
+* parallax motion
+* text reveal animations
+* cinematic transitions
+* sticky sections
+* scaling visuals
+* horizontal scroll storytelling
+* AI particle movement
+* floating objects
+
+The storytelling should feel:
+
+* emotional
+* futuristic
+* cinematic
+* immersive
+* premium
+
+━━━━━━━━━━━━━━━━━━
+AI ROBOT VISUAL SYSTEM
+━━━━━━━━━━━━━━━━━━
+
+Add futuristic AI visuals and cinematic robot-inspired graphics.
+
+Use:
+
+* humanoid AI silhouettes
+* glowing robotic faces
+* futuristic assistants
+* holographic systems
+* floating AI interfaces
+* cinematic AI scenes
+
+Style:
+
+* elegant
+* minimal
+* premium sci-fi
+* Apple cinematic style
+
+Avoid:
+
+* cartoon robots
+* cheap sci-fi visuals
+
+━━━━━━━━━━━━━━━━━━
+HOME PAGE AI HERO EXPERIENCE
+━━━━━━━━━━━━━━━━━━
+
+Create a futuristic homepage hero section featuring:
+
+* cinematic AI visuals
+* floating glowing robot silhouette
+* immersive motion graphics
+* cinematic typography
+* AI particle effects
+* floating holographic UI
+* emotional storytelling atmosphere
+
+Headline:
+“Designing intelligent digital experiences for the future.”
+
+Subheadline:
+“Inkaa Studio blends AI, cinematic storytelling, branding, and immersive digital systems into unforgettable creative experiences.”
+
+━━━━━━━━━━━━━━━━━━
+TESTIMONIALS SECTION
+━━━━━━━━━━━━━━━━━━
+
+Create a premium testimonials section.
+
+Style:
+
+* cinematic cards
+* glassmorphism
+* floating avatars
+* soft gradients
+* elegant typography
+
+Include:
+
+* founder testimonials
+* startup clients
+* creative directors
+* AI product teams
+
+Animations:
+
+* staggered reveals
+* smooth carousel
+* hover glow
+* cinematic transitions
+
+━━━━━━━━━━━━━━━━━━
+FINAL EXPERIENCE
+━━━━━━━━━━━━━━━━━━
+
+The final website should feel like:
+
+“A cinematic AI-native creative universe.”
+
+Not:
+
+* generic portfolio
+* startup landing page
+* agency template
+
+But:
+
+* emotionally immersive
+* visually unforgettable
+* futuristic
+* premium
+* artistic
+* deeply intentional.
