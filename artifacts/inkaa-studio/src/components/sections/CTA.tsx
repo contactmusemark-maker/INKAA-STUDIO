@@ -1,13 +1,22 @@
 import { FadeUp } from '@/components/animations';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
 
 export function CTA() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  
+  const y1 = useTransform(scrollYProgress, [0, 1], [100, -100]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [-100, 100]);
+  const y3 = useTransform(scrollYProgress, [0, 1], [50, -50]);
+
   return (
-    <section className="min-h-screen bg-[#111827] flex items-center justify-center text-center px-6 relative overflow-hidden">
+    <section ref={ref} className="min-h-screen bg-[#111827] flex items-center justify-center text-center px-6 relative overflow-hidden bg-noise">
       
       {/* Floating Orbs */}
-      <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-[#FF5A4F]/20 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-[#FF8A7A]/20 blur-[120px] rounded-full pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FF5A4F]/10 blur-[150px] rounded-full pointer-events-none" />
+      <motion.div style={{ y: y1, willChange: 'transform' }} className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-[#FF5A4F]/20 blur-[120px] rounded-full pointer-events-none" />
+      <motion.div style={{ y: y2, willChange: 'transform' }} className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-[#FF8A7A]/20 blur-[120px] rounded-full pointer-events-none" />
+      <motion.div style={{ y: y3, willChange: 'transform' }} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#FF5A4F]/10 blur-[150px] rounded-full pointer-events-none" />
 
       <div className="relative z-10 flex flex-col items-center gap-8 max-w-4xl">
         <FadeUp delay={0}>
@@ -23,12 +32,12 @@ export function CTA() {
         </FadeUp>
 
         <FadeUp delay={0.2} className="flex flex-col sm:flex-row gap-4 mt-4">
-          <button className="bg-gradient-to-r from-[#FF5A4F] to-[#FF8A7A] text-white rounded-full px-10 py-4 text-lg font-medium shadow-[0_8px_30px_rgb(255,90,79,0.3)] hover:scale-105 transition-transform flex items-center justify-center">
+          <motion.button whileHover={{ scale: 1.02 }} className="bg-gradient-to-r from-[#FF5A4F] to-[#FF8A7A] text-white rounded-full px-10 py-4 text-lg font-medium shadow-[0_8px_30px_rgb(255,90,79,0.3)] transition-transform flex items-center justify-center">
             Start a Project
-          </button>
-          <button className="border border-white/20 text-white/80 rounded-full px-10 py-4 text-lg font-medium hover:border-white/40 hover:text-white transition-all flex items-center justify-center">
+          </motion.button>
+          <motion.button whileHover={{ scale: 1.02 }} className="border border-white/20 text-white/80 rounded-full px-10 py-4 text-lg font-medium hover:border-white/40 hover:text-white transition-all flex items-center justify-center">
             View Our Work
-          </button>
+          </motion.button>
         </FadeUp>
 
         <FadeUp delay={0.3}>

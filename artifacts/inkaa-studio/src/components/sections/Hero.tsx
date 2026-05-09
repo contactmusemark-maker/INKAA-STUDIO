@@ -1,309 +1,215 @@
-import { motion, AnimatePresence } from 'framer-motion';
-import { Layers, Cpu, Brain, Heart, UploadCloud, CheckCircle2, Activity, Moon, Footprints } from 'lucide-react';
-import { useState, useEffect } from 'react';
-import { Marquee } from '@/components/animations';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { ChevronRight, ChevronDown } from 'lucide-react';
+import { useRef } from 'react';
 
 export function Hero() {
-  const [activeTab, setActiveTab] = useState('space');
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"]
+  });
 
-  const tabs = [
-    { id: 'space', label: 'Inkaa Space', icon: <Layers size={18} /> },
-    { id: 'core', label: 'Inkaa Core', icon: <Cpu size={18} /> },
-    { id: 'mind', label: 'Inkaa Mind', icon: <Brain size={18} /> },
-    { id: 'care', label: 'Inkaa Care', icon: <Heart size={18} /> },
-  ];
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 200]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 80]);
+  const windowY = useTransform(scrollYProgress, [0, 1], [0, 120]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveTab((current) => {
-        const currentIndex = tabs.findIndex(t => t.id === current);
-        const nextIndex = (currentIndex + 1) % tabs.length;
-        return tabs[nextIndex].id;
-      });
-    }, 4000);
-    return () => clearInterval(interval);
-  }, []);
+  return (
+    <section
+      ref={ref}
+      className="h-screen w-full relative overflow-hidden bg-[#080808]"
+    >
+      {/* Background layer */}
+      <motion.div
+        style={{ y: bgY, willChange: 'transform' }}
+        className="absolute inset-0 z-0 pointer-events-none"
+      >
+        {/* Subtle grid */}
+        <div
+          className="absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage: 'linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)',
+            backgroundSize: '60px 60px'
+          }}
+        />
+        {/* Top coral glow */}
+        <div className="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-[#FF5A4F]/10 blur-[160px] rounded-full" />
+        {/* Bottom vignette */}
+        <div className="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-[#080808] to-transparent" />
+        {/* Floating particles */}
+        {[...Array(24)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute rounded-full bg-white/5 pointer-events-none"
+            style={{
+              width: `${2 + Math.random() * 3}px`,
+              height: `${2 + Math.random() * 3}px`,
+              top: `${Math.random() * 100}%`,
+              left: `${Math.random() * 100}%`,
+              animation: `floatParticle ${6 + Math.random() * 6}s ease-in-out infinite`,
+              animationDelay: `${Math.random() * 4}s`
+            }}
+          />
+        ))}
+      </motion.div>
 
-  const renderOverlayContent = () => {
-    switch(activeTab) {
-      case 'space':
-        return (
-          <div className="flex flex-col h-full justify-between">
-            <div>
-              <h4 className="font-bold text-[#111827] mb-1">AI Workspace Organization</h4>
-              <div className="flex justify-between text-xs text-gray-500 mb-2">
-                <span>Progress</span>
-                <span>72%</span>
-              </div>
-              <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden mb-4">
-                <motion.div 
-                  initial={{ width: 0 }}
-                  animate={{ width: "72%" }}
-                  className="h-full bg-gradient-to-r from-[#FF5A4F] to-[#FF8A7A]"
-                />
-              </div>
+      {/* Text block — top third */}
+      <motion.div
+        style={{ y: textY, opacity, willChange: 'transform' }}
+        className="absolute top-0 inset-x-0 z-20 flex flex-col items-center text-center pt-[14vh] px-6"
+      >
+        <motion.span
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="text-[11px] font-medium text-white/40 tracking-[0.22em] uppercase mb-6 block"
+        >
+          Inkaa Studio&nbsp;&nbsp;•&nbsp;&nbsp;Creative Intelligence
+        </motion.span>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="font-semibold tracking-[-0.03em] leading-[1.0] text-white mb-5"
+          style={{ fontSize: 'clamp(44px, 6.5vw, 100px)' }}
+        >
+          Designing Intelligent<br />Digital Experiences.
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+          className="text-white/45 leading-relaxed max-w-md mx-auto mb-8"
+          style={{ fontSize: 'clamp(15px, 1.4vw, 19px)' }}
+        >
+          AI-native products. Cinematic interfaces.<br />Emotionally intelligent systems.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.44, ease: [0.16, 1, 0.3, 1] }}
+          className="flex items-center gap-10"
+        >
+          <a
+            href="#"
+            className="text-[#FF5A4F] text-[15px] font-medium hover:opacity-70 transition-opacity flex items-center gap-1"
+          >
+            Explore Ecosystem <ChevronRight size={15} />
+          </a>
+          <a
+            href="#"
+            className="text-white/55 text-[15px] font-medium hover:text-white/85 transition-colors"
+          >
+            Watch Demo
+          </a>
+        </motion.div>
+      </motion.div>
+
+      {/* Product window — lower two-thirds, slightly cut at bottom */}
+      <motion.div
+        style={{ y: windowY, willChange: 'transform' }}
+        initial={{ opacity: 0, y: 60 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        className="absolute bottom-[-8%] inset-x-0 z-10 flex justify-center px-6 pointer-events-none"
+      >
+        <div
+          className="w-[860px] max-w-[92vw] aspect-[16/9] rounded-[1.75rem] bg-black/50 backdrop-blur-2xl border border-white/8 overflow-hidden shadow-[0_60px_180px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.04)]"
+          style={{ animation: 'appFloat 7s ease-in-out infinite' }}
+        >
+          {/* Window chrome */}
+          <div className="h-9 bg-white/4 border-b border-white/6 flex items-center px-4 gap-2 flex-shrink-0">
+            <div className="w-2.5 h-2.5 rounded-full bg-[#FF5A4F]/70" />
+            <div className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]/50" />
+            <div className="w-2.5 h-2.5 rounded-full bg-[#10B981]/50" />
+            <div className="flex-1 mx-6 h-5 bg-white/5 rounded-md" />
+          </div>
+
+          {/* Content */}
+          <div className="flex h-[calc(100%-36px)]">
+            {/* Sidebar */}
+            <div className="w-44 bg-white/3 border-r border-white/5 p-3 hidden md:flex flex-col gap-1.5 flex-shrink-0">
+              {[...Array(6)].map((_, i) => (
+                <div
+                  key={i}
+                  className={`h-7 rounded-lg flex items-center gap-2 px-2.5 ${i === 1 ? 'bg-white/10' : ''}`}
+                >
+                  <div className={`w-3 h-3 rounded ${i === 1 ? 'bg-[#FF5A4F]/80' : 'bg-white/15'}`} />
+                  <div className={`h-1.5 rounded-full flex-1 ${i === 1 ? 'bg-white/40' : 'bg-white/10'}`} />
+                </div>
+              ))}
             </div>
-            <div className="flex flex-col gap-2">
-              {[1, 2, 3].map((i) => (
-                <div key={i} className="flex items-center gap-3 bg-gray-50 rounded-lg p-2">
-                  <UploadCloud size={14} className="text-gray-400" />
-                  <div className="flex-1 h-2 bg-gray-200 rounded-full w-24"></div>
-                  <CheckCircle2 size={14} className="text-[#FF5A4F]" />
+
+            {/* Main area */}
+            <div className="flex-1 p-5 grid grid-cols-3 gap-4 content-start overflow-hidden">
+              {/* Coral glow card */}
+              <div className="col-span-2 bg-white/6 rounded-2xl p-4 border border-white/8 shadow-[0_0_40px_rgba(255,90,79,0.18)] relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF5A4F]/10 blur-3xl rounded-full" />
+                <div className="flex items-start gap-3 mb-3">
+                  <div className="w-8 h-8 rounded-xl bg-[#FF5A4F]/20 flex-shrink-0" />
+                  <div className="flex-1 space-y-1.5 pt-0.5">
+                    <div className="w-3/4 h-2 bg-white/25 rounded-full" />
+                    <div className="w-1/2 h-1.5 bg-white/12 rounded-full" />
+                  </div>
+                </div>
+                <div className="w-full h-1.5 bg-white/8 rounded-full overflow-hidden">
+                  <div className="w-[72%] h-full bg-gradient-to-r from-[#FF5A4F] to-[#FF8A7A] rounded-full" />
+                </div>
+                <div className="mt-3 flex gap-2">
+                  {[...Array(4)].map((_, i) => (
+                    <div key={i} className="h-12 flex-1 bg-white/5 rounded-lg border border-white/5" />
+                  ))}
+                </div>
+              </div>
+
+              {/* Side card */}
+              <div className="bg-white/5 rounded-2xl p-4 border border-white/7 flex flex-col gap-3">
+                <div className="w-7 h-7 rounded-xl bg-[#8B5CF6]/25" />
+                <div className="space-y-1.5">
+                  <div className="w-full h-2 bg-white/20 rounded-full" />
+                  <div className="w-3/4 h-1.5 bg-white/10 rounded-full" />
+                </div>
+                <div className="mt-auto space-y-2">
+                  {[80, 55, 90].map((w, i) => (
+                    <div key={i} className="h-1 bg-white/8 rounded-full overflow-hidden">
+                      <div className="h-full bg-[#8B5CF6]/60 rounded-full" style={{ width: `${w}%` }} />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom row */}
+              {[...Array(3)].map((_, i) => (
+                <div key={i} className="bg-white/4 rounded-xl p-3 border border-white/6">
+                  <div className="w-5 h-5 rounded-lg bg-white/12 mb-2" />
+                  <div className="w-full h-1.5 bg-white/15 rounded-full mb-1.5" />
+                  <div className="w-2/3 h-1.5 bg-white/8 rounded-full" />
                 </div>
               ))}
             </div>
           </div>
-        );
-      case 'core':
-        return (
-          <div className="flex flex-col h-full justify-between">
-            <div>
-              <h4 className="font-bold text-[#111827] mb-1">AI Intelligence Engine</h4>
-              <div className="flex justify-between text-xs text-gray-500 mb-2">
-                <span>Optimization</span>
-                <span>89%</span>
-              </div>
-              <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden mb-4">
-                <motion.div 
-                  initial={{ width: 0 }}
-                  animate={{ width: "89%" }}
-                  className="h-full bg-gradient-to-r from-[#8B5CF6] to-[#FF5A4F]"
-                />
-              </div>
-            </div>
-            <div className="flex-1 flex items-center justify-center relative">
-              <div className="grid grid-cols-3 gap-4">
-                {[...Array(9)].map((_, i) => (
-                  <motion.div 
-                    key={i}
-                    animate={{ 
-                      opacity: [0.3, 1, 0.3],
-                      scale: [1, 1.2, 1]
-                    }}
-                    transition={{ 
-                      duration: 2,
-                      repeat: Infinity,
-                      delay: i * 0.2
-                    }}
-                    className="w-2 h-2 rounded-full bg-[#FF5A4F]"
-                  />
-                ))}
-              </div>
-            </div>
+
+          {/* Floating pill */}
+          <div className="absolute top-12 right-8 bg-black/60 backdrop-blur-xl border border-white/10 rounded-full px-4 py-2 flex items-center gap-2 shadow-xl">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A4F] animate-pulse" />
+            <span className="text-[10px] font-medium text-white/75 tracking-wide">12 AI models active</span>
           </div>
-        );
-      case 'mind':
-        return (
-          <div className="flex flex-col h-full justify-between">
-            <div>
-              <h4 className="font-bold text-[#111827] mb-1">Mental Wellness Insights</h4>
-              <div className="flex justify-between text-xs text-gray-500 mb-2">
-                <span>Clarity Score</span>
-                <span>64%</span>
-              </div>
-              <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden mb-4">
-                <motion.div 
-                  initial={{ width: 0 }}
-                  animate={{ width: "64%" }}
-                  className="h-full bg-gradient-to-r from-[#FFB020] to-[#FF5A4F]"
-                />
-              </div>
-            </div>
-            <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-medium w-12 text-gray-500">Focus</span>
-                <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
-                  <motion.div initial={{width:0}} animate={{width:"80%"}} className="h-full bg-[#FF5A4F]" />
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-medium w-12 text-gray-500">Mood</span>
-                <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
-                  <motion.div initial={{width:0}} animate={{width:"60%"}} className="h-full bg-[#FF8A7A]" />
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-xs font-medium w-12 text-gray-500">Energy</span>
-                <div className="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
-                  <motion.div initial={{width:0}} animate={{width:"90%"}} className="h-full bg-[#FFB020]" />
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      case 'care':
-        return (
-          <div className="flex flex-col h-full justify-between">
-            <div>
-              <h4 className="font-bold text-[#111827] mb-1">Health & Wellness System</h4>
-              <div className="flex justify-between text-xs text-gray-500 mb-2">
-                <span>Daily Goal</span>
-                <span>81%</span>
-              </div>
-              <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden mb-4">
-                <motion.div 
-                  initial={{ width: 0 }}
-                  animate={{ width: "81%" }}
-                  className="h-full bg-gradient-to-r from-[#10B981] to-[#059669]"
-                />
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              <div className="bg-gray-50 rounded-xl p-2 flex flex-col items-center justify-center gap-1">
-                <Moon size={16} className="text-[#8B5CF6]" />
-                <span className="text-[10px] font-medium">7h 20m</span>
-              </div>
-              <div className="bg-gray-50 rounded-xl p-2 flex flex-col items-center justify-center gap-1">
-                <Footprints size={16} className="text-[#3B82F6]" />
-                <span className="text-[10px] font-medium">8.4k</span>
-              </div>
-              <div className="bg-gray-50 rounded-xl p-2 flex flex-col items-center justify-center gap-1">
-                <Activity size={16} className="text-[#EF4444]" />
-                <span className="text-[10px] font-medium">68 bpm</span>
-              </div>
-            </div>
-          </div>
-        );
-    }
-  };
-
-  const brands = ["NOVA", "LUMEN", "ETHOS", "VERTEX", "AURELIA", "MONO"];
-
-  return (
-    <section className="px-6 pt-36 pb-16 max-w-7xl mx-auto text-center min-h-screen flex flex-col justify-center relative">
-      
-      <div className="absolute top-48 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#FF5A4F]/10 blur-[120px] rounded-full pointer-events-none z-0" />
-
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="inline-flex items-center gap-2 rounded-full bg-white border border-[#FFE1DD] px-4 py-2 shadow-sm mb-8 relative z-10"
-      >
-        <span className="w-2 h-2 rounded-full bg-[#FF5A4F] animate-glow-pulse" />
-        <span className="text-sm font-medium text-[#111827]">AI-powered ecosystem for the future</span>
-      </motion.div>
-
-      <motion.h1 
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.1 }}
-        className="text-6xl md:text-7xl lg:text-[88px] font-normal leading-[1.05] tracking-tight text-[#111827] mb-6 relative z-10"
-      >
-        Designing Intelligent<br />
-        <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#FF5A4F] via-[#FF8A7A] to-[#FFC3BA]">Digital Experiences</span><br />
-        For Modern Life.
-      </motion.h1>
-
-      <motion.p 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="text-lg md:text-xl text-[#6B7280] mb-10 max-w-3xl mx-auto leading-relaxed relative z-10"
-      >
-        Inkaa builds AI-native products, cinematic interfaces, and emotionally intelligent digital systems that help people work, create, think, and live better.
-      </motion.p>
-
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.3 }}
-        className="flex flex-col sm:flex-row gap-4 justify-center relative z-10"
-      >
-        <button className="bg-gradient-to-r from-[#FF5A4F] to-[#FF8A7A] text-white rounded-full px-8 py-3.5 font-medium shadow-[0_8px_30px_rgb(255,90,79,0.3)] hover:scale-105 transition-transform flex items-center justify-center gap-2">
-          Explore Ecosystem
-        </button>
-        <button className="bg-white/80 backdrop-blur border border-gray-200 text-[#111827] rounded-full px-8 py-3.5 font-medium hover:bg-white transition-colors flex items-center justify-center">
-          Watch Demo
-        </button>
-      </motion.div>
-
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-        className="mt-16 mb-8 relative z-10"
-      >
-        <div className="bg-white/80 backdrop-blur-md rounded-2xl p-2 shadow-lg inline-flex flex-wrap gap-2 mx-auto justify-center border border-white">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`px-5 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2 transition-all duration-300 ${
-                activeTab === tab.id 
-                  ? 'bg-gradient-to-r from-[#FF5A4F] to-[#FF8A7A] text-white shadow-md' 
-                  : 'text-gray-500 hover:text-gray-800'
-              }`}
-            >
-              {tab.icon}
-              {tab.label}
-            </button>
-          ))}
         </div>
       </motion.div>
 
-      <motion.div 
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 0.5 }}
-        className="relative rounded-[2rem] overflow-hidden h-[500px] md:h-[640px] w-full bg-gradient-to-br from-[#1a0a08] via-[#2d1410] to-[#050505] shadow-2xl border border-[#FFE1DD]/20"
-      >
-        {/* Abstract animated particles background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          {[...Array(20)].map((_, i) => (
-            <div 
-              key={i}
-              className="absolute w-2 h-2 bg-white/10 rounded-full"
-              style={{
-                top: `${Math.random() * 100}%`,
-                left: `${Math.random() * 100}%`,
-                animation: `floatParticle ${5 + Math.random() * 5}s ease-in-out infinite`,
-                animationDelay: `${Math.random() * 2}s`
-              }}
-            />
-          ))}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#FF5A4F]/20 blur-[120px] rounded-full pointer-events-none" />
-        </div>
-
-        {/* Small top right card */}
-        <div className="absolute top-8 right-8 bg-black/40 backdrop-blur-xl border border-white/10 rounded-xl px-4 py-2 flex items-center gap-3">
-          <span className="w-2 h-2 rounded-full bg-[#FF5A4F] animate-glow-pulse" />
-          <span className="text-xs font-medium text-white/90 tracking-wide uppercase">12 AI Models Active</span>
-        </div>
-
-        {/* Dynamic Overlay Card */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            transition={{ duration: 0.4 }}
-            className="absolute bottom-8 left-8 md:bottom-12 md:left-12 bg-white/90 backdrop-blur-xl rounded-2xl p-6 shadow-2xl border border-white/80 w-72 h-48 text-left"
-          >
-            {renderOverlayContent()}
-          </motion.div>
-        </AnimatePresence>
-      </motion.div>
-
-      <motion.div 
+      {/* Scroll cue */}
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.8 }}
-        className="mt-20 flex flex-col items-center gap-8 overflow-hidden w-full"
+        transition={{ duration: 1, delay: 1 }}
+        className="absolute bottom-7 left-1/2 -translate-x-1/2 text-white/25 z-30 pointer-events-none"
+        style={{ animation: 'heroBounce 2s ease-in-out infinite' }}
       >
-        <p className="text-sm font-semibold text-gray-400 tracking-widest uppercase">
-          Trusted by creators and visionary startups worldwide
-        </p>
-        <Marquee speed={30}>
-          <div className="flex gap-16 items-center text-gray-400/60 font-semibold text-lg tracking-widest uppercase pr-16">
-            {brands.map((brand, i) => (
-              <span key={i}>{brand}</span>
-            ))}
-          </div>
-        </Marquee>
+        <ChevronDown size={18} />
       </motion.div>
-      
     </section>
   );
 }

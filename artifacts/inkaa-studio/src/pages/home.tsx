@@ -9,10 +9,12 @@ import { Journal } from '@/components/sections/Journal';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { CTA } from '@/components/sections/CTA';
 import { Footer } from '@/components/sections/Footer';
+import { CursorSpotlight } from '@/components/CursorSpotlight';
 
 export function Home() {
   return (
     <main className="w-full bg-white relative">
+      <CursorSpotlight />
       <Navbar />
       <Hero />
       <About />
