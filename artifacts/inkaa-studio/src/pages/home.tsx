@@ -2,6 +2,7 @@ import { Navbar } from '@/components/sections/Navbar';
 import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
 import { Features } from '@/components/sections/Features';
+import { WorkShowcase } from '@/components/sections/WorkShowcase';
 import { StickyFeatureReveal } from '@/components/sections/StickyFeatureReveal';
 import { ProductsEcosystem } from '@/components/sections/ProductsEcosystem';
 import { Services } from '@/components/sections/Services';
@@ -20,6 +21,7 @@ export function Home() {
       <Hero />
       <About />
       <Features />
+      <WorkShowcase />
       <StickyFeatureReveal />
       <ProductsEcosystem />
       <Services />

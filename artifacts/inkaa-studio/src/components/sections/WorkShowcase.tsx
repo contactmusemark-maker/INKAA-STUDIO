@@ -1,161 +1,351 @@
 import { useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useSpring, useMotionValueEvent } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  AnimatePresence,
+} from 'framer-motion';
+import { X, ArrowUpRight } from 'lucide-react';
 
 const projects = [
   {
-    title: "AI Films",
-    category: "Cinematic Narrative",
-    year: "2024",
-    desc: "Full-length AI-generated cinematic film with emotional depth and narrative intelligence.",
-    image: "https://images.unsplash.com/photo-1620121692029-d088224ddc74?q=80&w=2832&auto=format&fit=crop"
+    id: 'aurora',
+    title: 'Aurora Brand Identity',
+    category: 'Branding',
+    year: '2024',
+    accent: '#FF5A4F',
+    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1600&q=80',
+    tags: ['Visual Identity', 'Logo Design', 'Brand Guidelines'],
+    description:
+      'A full brand overhaul for Aurora — a next-generation wellness platform. We crafted a visual language that balances warmth and precision, translating into a cohesive identity across every touchpoint.',
+    result: '3× brand recognition lift in 90 days.',
   },
   {
-    title: "Futuristic Apps",
-    category: "Digital Products",
-    year: "2024",
-    desc: "Next-generation product interfaces that feel three steps ahead of the present moment.",
-    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2940&auto=format&fit=crop"
+    id: 'vertex',
+    title: 'Vertex Labs Platform',
+    category: 'Web Design',
+    year: '2024',
+    accent: '#8B5CF6',
+    image: 'https://images.unsplash.com/photo-1545235617-9465d2a55698?w=1600&q=80',
+    tags: ['Product Design', 'Web App', 'Motion'],
+    description:
+      'Vertex needed a product experience that matched their ambition. We designed and shipped a web platform that turns complex data into cinematic clarity — animated, responsive, deeply intuitive.',
+    result: '58% increase in trial-to-paid conversion.',
   },
   {
-    title: "Immersive Interfaces",
-    category: "UX / UI Systems",
-    year: "2023",
-    desc: "Spatial and cinematic interfaces that dissolve the boundary between screen and sensation.",
-    image: "https://images.unsplash.com/photo-1673526759317-be71d4c8d8f1?q=80&w=2940&auto=format&fit=crop"
+    id: 'solace',
+    title: 'Solace App',
+    category: 'Mobile UI',
+    year: '2024',
+    accent: '#F59E0B',
+    image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=1600&q=80',
+    tags: ['iOS Design', 'Micro-interactions', 'Design System'],
+    description:
+      'Solace is a mental wellness companion. Every screen was designed to feel like a calm breath — soft gradients, gentle motion, and an interaction model that never demands, only offers.',
+    result: '4.9 App Store rating at launch.',
   },
   {
-    title: "Cinematic Branding",
-    category: "Visual Identity",
-    year: "2024",
-    desc: "Brand identities built like film studios — coherent worlds with their own visual grammar.",
-    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2864&auto=format&fit=crop"
+    id: 'mono',
+    title: 'MONO Campaign',
+    category: 'Motion Design',
+    year: '2024',
+    accent: '#10B981',
+    image: 'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=1600&q=80',
+    tags: ['Cinematics', 'Art Direction', 'Campaign'],
+    description:
+      'MONO launched with a statement. A full motion campaign — from hero film to social assets — built around one visual idea: the beauty of one perfect thing, done exceptionally well.',
+    result: '2.4M impressions in the first week.',
   },
   {
-    title: "Digital Experiences",
-    category: "Immersive Worlds",
-    year: "2024",
-    desc: "End-to-end digital experiences that exist at the intersection of art, technology, and emotion.",
-    image: "https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?q=80&w=2874&auto=format&fit=crop"
-  }
+    id: 'ethos',
+    title: 'Ethos Design System',
+    category: 'Design Systems',
+    year: '2024',
+    accent: '#3B82F6',
+    image: 'https://images.unsplash.com/photo-1551650975-87deedd944c3?w=1600&q=80',
+    tags: ['Component Library', 'Tokens', 'Documentation'],
+    description:
+      'A complete design system for a 30-person team — 200+ components, semantic tokens, motion guidelines, and living documentation that scales without friction.',
+    result: '4× faster design-to-dev handoff.',
+  },
 ];
 
+// Card is 72vw wide with 32px gaps. To travel N-1 card-widths + gaps:
+// total x = -(N-1) * (72vw + 32px)
+const CARD_VW = 72;
+const GAP_PX = 32;
+
 export function WorkShowcase() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState<string | null>(null);
 
-  const { scrollYProgress } = useScroll({ target: sectionRef });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 60,
-    damping: 20,
-    restDelta: 0.001
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end'],
   });
 
-  const x = useTransform(smoothProgress, [0, 1], ['0%', '-80%']);
+  // Smooth spring on scroll progress
+  const smooth = useSpring(scrollYProgress, { stiffness: 55, damping: 20, mass: 0.8 });
 
-  const progressBarWidth = useTransform(smoothProgress, [0, 1], ['0%', '100%']);
+  // Horizontal translation for the strip
+  const totalCards = projects.length;
+  const xRaw = useTransform(
+    smooth,
+    [0, 1],
+    [0, -((totalCards - 1) * (CARD_VW * (typeof window !== 'undefined' ? window.innerWidth : 1440) / 100 + GAP_PX))]
+  );
 
-  useMotionValueEvent(smoothProgress, 'change', (v) => {
-    const idx = Math.min(
-      projects.length - 1,
-      Math.round(v * (projects.length - 1))
-    );
-    setActiveIndex(idx);
-  });
+  // Progress bar width
+  const barW = useTransform(smooth, [0, 1], ['0%', '100%']);
+
+  const selectedProject = projects.find((p) => p.id === selected) ?? null;
 
   return (
-    <section ref={sectionRef} className="bg-[#111827]" style={{ height: `${projects.length * 100}vh`, position: 'relative' }}>
-      <div className="sticky top-0 h-screen overflow-hidden">
+    <>
+      {/* ── Section ── */}
+      <section
+        ref={sectionRef}
+        className="relative bg-white"
+        style={{ height: `${totalCards * 100}vh` }}
+      >
+        <div className="sticky top-0 h-screen overflow-hidden flex flex-col">
 
-        <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-8 md:px-16 pt-10 pb-6">
-          <div>
-            <p className="text-white/40 text-xs font-semibold tracking-[0.2em] uppercase mb-1">Selected Work</p>
-            <h2 className="text-white text-3xl md:text-4xl font-bold tracking-tight">
-              {projects[activeIndex].title}
-            </h2>
+          {/* Header */}
+          <div className="flex-shrink-0 flex items-end justify-between px-8 md:px-16 pt-20 pb-8">
+            <div>
+              <span className="block text-[11px] font-semibold text-[#FF5A4F] tracking-[0.22em] uppercase mb-3">
+                Selected Work
+              </span>
+              <h2 className="text-4xl md:text-[52px] font-semibold text-[#111827] tracking-tight leading-[1.0]">
+                Things we&rsquo;re proud of.
+              </h2>
+            </div>
+            <div className="hidden md:flex items-center gap-2 text-sm text-[#9CA3AF] pb-1">
+              <span className="tabular-nums">{totalCards} projects</span>
+              <span className="w-1 h-1 rounded-full bg-[#D1D5DB]" />
+              <span>Scroll to explore</span>
+            </div>
           </div>
-          <div className="flex items-center gap-6">
-            <div className="hidden md:flex items-center gap-3">
-              {projects.map((_, i) => (
-                <div
-                  key={i}
-                  className={`rounded-full transition-all duration-500 ${
-                    i === activeIndex
-                      ? 'w-6 h-2 bg-[#FF5A4F]'
-                      : 'w-2 h-2 bg-white/20'
-                  }`}
+
+          {/* Cards strip */}
+          <div className="flex-1 flex items-center overflow-visible pl-8 md:pl-16">
+            <motion.div
+              style={{ x: xRaw }}
+              className="flex items-stretch gap-8 will-change-transform"
+            >
+              {projects.map((project, i) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  index={i}
+                  onOpen={() => setSelected(project.id)}
                 />
               ))}
+              {/* trailing spacer so last card feels comfortable */}
+              <div style={{ width: '8vw', flexShrink: 0 }} />
+            </motion.div>
+          </div>
+
+          {/* Progress bar + counter */}
+          <div className="flex-shrink-0 flex items-center gap-6 px-8 md:px-16 pb-8 pt-4">
+            <div className="w-32 h-px bg-[#E5E7EB] relative overflow-hidden rounded-full">
+              <motion.div
+                className="absolute inset-y-0 left-0 bg-[#111827] rounded-full"
+                style={{ width: barW }}
+              />
             </div>
-            <span className="text-white/40 text-sm font-medium tabular-nums">
-              {String(activeIndex + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
-            </span>
-            <button className="hidden md:flex items-center gap-2 text-white/60 hover:text-white transition-colors text-sm font-medium group">
-              View All <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-            </button>
+            <motion.span
+              className="text-xs font-mono text-[#9CA3AF] tabular-nums"
+            >
+              Drag or scroll →
+            </motion.span>
           </div>
         </div>
+      </section>
 
+      {/* ── Full-screen expand ── */}
+      <AnimatePresence>
+        {selected && selectedProject && (
+          <ExpandedCard
+            project={selectedProject}
+            onClose={() => setSelected(null)}
+          />
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
+
+/* ─── Project card ──────────────────────────────────────────────────────── */
+
+type Project = (typeof projects)[number];
+
+function ProjectCard({
+  project,
+  index,
+  onOpen,
+}: {
+  project: Project;
+  index: number;
+  onOpen: () => void;
+}) {
+  return (
+    <motion.button
+      layoutId={`card-${project.id}`}
+      onClick={onOpen}
+      initial={{ opacity: 0, x: 80 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.7, delay: index * 0.07, ease: [0.16, 1, 0.3, 1] }}
+      whileHover="hover"
+      className="relative flex-shrink-0 rounded-[2rem] overflow-hidden text-left cursor-pointer focus:outline-none"
+      style={{ width: `${CARD_VW}vw`, height: '66vh' }}
+    >
+      {/* Image */}
+      <motion.img
+        src={project.image}
+        alt={project.title}
+        className="absolute inset-0 w-full h-full object-cover"
+        variants={{ hover: { scale: 1.05 } }}
+        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      />
+
+      {/* Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+
+      {/* Index watermark */}
+      <div className="absolute top-7 right-9 text-white/15 font-semibold text-7xl tabular-nums leading-none select-none">
+        {String(index + 1).padStart(2, '0')}
+      </div>
+
+      {/* Category pill */}
+      <div
+        className="absolute top-7 left-7 text-[10px] font-bold tracking-[0.18em] uppercase px-3 py-1.5 rounded-full"
+        style={{ color: project.accent, backgroundColor: `${project.accent}1A` }}
+      >
+        {project.category}
+      </div>
+
+      {/* Bottom content */}
+      <div className="absolute bottom-0 inset-x-0 p-8 md:p-10 flex items-end justify-between gap-6">
+        <div>
+          <p className="text-white/40 text-xs font-mono mb-2">{project.year}</p>
+          <h3 className="text-white text-2xl md:text-4xl font-semibold tracking-tight leading-tight">
+            {project.title}
+          </h3>
+        </div>
+
+        {/* Arrow button */}
         <motion.div
-          style={{ x, width: `${projects.length * 100}vw` }}
-          className="flex h-full pt-24 pb-10 px-4"
+          variants={{ hover: { scale: 1.08, backgroundColor: 'rgba(255,255,255,0.2)' } }}
+          className="w-12 h-12 rounded-full bg-white/10 backdrop-blur border border-white/20 flex items-center justify-center flex-shrink-0"
+          transition={{ duration: 0.3 }}
         >
-          {projects.map((project, i) => (
-            <div
-              key={i}
-              className="w-screen h-full flex-shrink-0 px-3 md:px-6"
-            >
-              <div className="relative w-full h-full rounded-[2rem] overflow-hidden cursor-pointer group">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
+          <ArrowUpRight size={17} className="text-white" />
+        </motion.div>
+      </div>
+    </motion.button>
+  );
+}
 
-                <div className="absolute inset-0 bg-[#FF5A4F]/0 group-hover:bg-[#FF5A4F]/5 transition-colors duration-700" />
+/* ─── Expanded card overlay ─────────────────────────────────────────────── */
 
-                <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12 flex flex-col md:flex-row justify-between items-end gap-6">
-                  <div className="flex flex-col gap-3">
-                    <div className="flex items-center gap-3">
-                      <span className="text-[#FF8A7A] text-xs font-bold tracking-[0.2em] uppercase">{project.category}</span>
-                      <span className="text-white/30 text-xs">·</span>
-                      <span className="text-white/40 text-xs">{project.year}</span>
-                    </div>
-                    <h3 className="text-4xl md:text-6xl font-bold text-white tracking-tight">{project.title}</h3>
-                    <p className="text-white/60 text-sm md:text-base max-w-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                      {project.desc}
-                    </p>
-                  </div>
+function ExpandedCard({ project, onClose }: { project: Project; onClose: () => void }) {
+  return (
+    <>
+      {/* Scrim */}
+      <motion.div
+        key="scrim"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.35 }}
+        onClick={onClose}
+        className="fixed inset-0 z-40 bg-black/65 backdrop-blur-sm"
+      />
 
-                  <div className="flex-shrink-0 w-14 h-14 rounded-full border border-white/20 flex items-center justify-center backdrop-blur-md group-hover:bg-white group-hover:border-white transition-all duration-500">
-                    <ArrowRight
-                      size={20}
-                      className="text-white group-hover:text-[#111827] group-hover:-rotate-45 transition-all duration-500"
-                    />
-                  </div>
-                </div>
+      {/* Card */}
+      <motion.div
+        key={`expanded-${project.id}`}
+        layoutId={`card-${project.id}`}
+        className="fixed z-50 rounded-[2rem] overflow-hidden"
+        style={{ inset: '2.5vw' }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      >
+        {/* Image */}
+        <img
+          src={project.image}
+          alt={project.title}
+          className="absolute inset-0 w-full h-full object-cover"
+        />
 
-                <div className="absolute top-8 right-8 text-white/10 font-bold text-7xl md:text-9xl tabular-nums select-none leading-none">
-                  {String(i + 1).padStart(2, '0')}
-                </div>
-              </div>
-            </div>
-          ))}
+        {/* Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/15" />
+
+        {/* Close */}
+        <motion.button
+          initial={{ opacity: 0, scale: 0.75 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.75 }}
+          transition={{ delay: 0.25, duration: 0.3 }}
+          onClick={onClose}
+          className="absolute top-7 right-7 w-11 h-11 rounded-full bg-white/10 backdrop-blur border border-white/20 flex items-center justify-center hover:bg-white/20 transition-colors"
+        >
+          <X size={15} className="text-white" />
+        </motion.button>
+
+        {/* Category pill */}
+        <motion.div
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="absolute top-7 left-7 text-[10px] font-bold tracking-[0.18em] uppercase px-3 py-1.5 rounded-full"
+          style={{ color: project.accent, backgroundColor: `${project.accent}22` }}
+        >
+          {project.category}
         </motion.div>
 
-        <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-white/5">
-          <motion.div
-            style={{ width: progressBarWidth }}
-            className="h-full bg-gradient-to-r from-[#FF5A4F] to-[#FF8A7A]"
-          />
-        </div>
+        {/* Main content */}
+        <motion.div
+          initial={{ opacity: 0, y: 32 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 16 }}
+          transition={{ delay: 0.18, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute bottom-0 inset-x-0 p-10 md:p-16 grid md:grid-cols-2 gap-10 items-end"
+        >
+          {/* Left — title + tags */}
+          <div>
+            <p className="text-white/35 text-xs font-mono mb-3">{project.year}</p>
+            <h2 className="text-white font-semibold tracking-tight leading-[1.05] mb-6"
+              style={{ fontSize: 'clamp(32px, 4.5vw, 72px)' }}>
+              {project.title}
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="text-[11px] font-medium text-white/50 bg-white/8 border border-white/12 rounded-full px-3 py-1"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
 
-        <div className="absolute bottom-5 left-0 right-0 flex justify-center">
-          <p className="text-white/20 text-xs tracking-widest uppercase">Scroll to explore</p>
-        </div>
-      </div>
-    </section>
+          {/* Right — desc + result + CTA */}
+          <div>
+            <p className="text-white/55 text-base leading-relaxed mb-5">
+              {project.description}
+            </p>
+            <p className="text-sm font-semibold mb-7" style={{ color: project.accent }}>
+              {project.result}
+            </p>
+            <button className="inline-flex items-center gap-2 text-white text-sm font-medium border border-white/20 rounded-full px-6 py-3 hover:bg-white/10 transition-colors">
+              View case study <ArrowUpRight size={14} />
+            </button>
+          </div>
+        </motion.div>
+      </motion.div>
+    </>
   );
 }
