@@ -1,6 +1,7 @@
 import { Navbar } from '@/components/sections/Navbar';
 import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
+import { StatsMarquee } from '@/components/sections/StatsMarquee';
 import { Features } from '@/components/sections/Features';
 import { WorkShowcase } from '@/components/sections/WorkShowcase';
 import { StickyFeatureReveal } from '@/components/sections/StickyFeatureReveal';
@@ -15,11 +16,12 @@ import { CursorSpotlight } from '@/components/CursorSpotlight';
 
 export function Home() {
   return (
-    <main className="w-full bg-white relative">
+    <main className="w-full bg-white" style={{ position: 'relative' }}>
       <CursorSpotlight />
       <Navbar />
       <Hero />
       <About />
+      <StatsMarquee />
       <Features />
       <WorkShowcase />
       <StickyFeatureReveal />
